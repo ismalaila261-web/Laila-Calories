@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8dce8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Jimbo Calorie">
+  <title>Jimbo Calorie</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    :root{--pink:#f5bfd3;--pink2:#fbe8ef;--pink3:#fff5f8;--rose:#b94f79;--ink:#493642;--muted:#927f89;--line:#f1dce5;--white:#fff;--green:#648b75}
+    *{box-sizing:border-box} body{margin:0;background:#fff8fb;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:90px}
+    .app{max-width:520px;margin:auto;padding:env(safe-area-inset-top) 16px 24px}
+    header{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 14px}
+    .brand{font-size:21px;font-weight:850;letter-spacing:-.6px}.brand span{color:var(--rose)}
+    .date{font-size:12px;color:var(--muted);margin-top:3px}
+    .avatar{width:42px;height:42px;border-radius:15px;background:var(--pink2);display:grid;place-items:center;font-size:21px}
+    .hero{background:linear-gradient(135deg,#f8d7e4,#fcebf1);border-radius:25px;padding:20px;box-shadow:0 8px 22px #d98eaa20}
+    .hero-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+    .calories{font-size:42px;line-height:1.1;font-weight:850;letter-spacing:-1.5px;margin:12px 0 4px}
+    .sub{font-size:12px;color:#805c6d}
+    .progress{height:10px;background:#ffffffa8;border-radius:20px;margin:16px 0 8px;overflow:hidden}
+    .progress>div{height:100%;background:var(--rose);border-radius:20px;width:0%;transition:width .2s}
+    .hero-foot{display:flex;justify-content:space-between;font-size:11px;color:#805c6d}
+    .section-head{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 11px}
+    h2{font-size:16px;margin:0;font-weight:800}.muted{font-size:11px;color:var(--muted)}
+    .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+    .quick button{border:1px solid var(--line);background:white;border-radius:17px;padding:12px 4px;color:var(--ink);font-size:11px;font-weight:700}
+    .quick .emoji{display:block;font-size:22px;margin-bottom:6px}
+    .card{background:white;border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:10px}
+    .entry{display:flex;gap:11px;align-items:center}
+    .food-icon{width:43px;height:43px;border-radius:14px;background:var(--pink3);display:grid;place-items:center;font-size:21px;flex-shrink:0}
+    .entry-main{flex:1;min-width:0}.entry-name{font-weight:750;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .entry-meta{font-size:11px;color:var(--muted);margin-top:4px}
+    .entry-kcal{font-weight:800;color:var(--rose);font-size:13px;white-space:nowrap}
+    .entry-actions{display:flex;gap:8px;margin-top:8px;justify-content:flex-end}
+    .tiny{border:0;background:var(--pink3);color:var(--rose);padding:6px 10px;border-radius:9px;font-size:11px;font-weight:700}
+    .empty{text-align:center;padding:24px 10px;color:var(--muted);font-size:12px}
+    .tabs{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 10px calc(9px + env(safe-area-inset-bottom));z-index:5}
+    .tabs-inner{width:min(520px,100%);display:grid;grid-template-columns:repeat(4,1fr)}
+    .tab{border:0;background:none;color:#a58c98;font-size:10px;font-weight:700;padding:5px}.tab b{display:block;font-size:19px;margin-bottom:3px}.tab.active{color:var(--rose)}
+    .page{display:none}.page.active{display:block}
+    .btn{border:0;background:var(--rose);color:white;border-radius:14px;padding:13px 16px;font-weight:800;font-size:13px;width:100%}
+    .btn.secondary{background:var(--pink2);color:var(--rose)}
+    label{display:block;font-size:11px;font-weight:750;margin:12px 0 6px}
+    input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fffafd;color:var(--ink);font:inherit;font-size:13px;outline:none}
+    input:focus,select:focus{border-color:var(--pink)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .form-grid .full{grid-column:1/-1}
+    .hint{font-size:10px;color:var(--muted);line-height:1.5;margin-top:7px}
+    .summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .stat{background:white;border:1px solid var(--line);border-radius:17px;padding:14px}
+    .stat strong{display:block;font-size:22px;margin-top:5px}
+    .stat span{font-size:11px;color:var(--muted)}
+    .dayrow{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}
+    .dayrow:last-child{border:0}
+    .notice{background:#fff3e8;border:1px solid #f5dfc7;border-radius:14px;padding:12px;font-size:11px;line-height:1.5;color:#785b42}
+    .modal{position:fixed;inset:0;background:#39263266;display:none;align-items:flex-end;justify-content:center;z-index:10}
+    .modal.show{display:flex}.sheet{background:#fff9fc;border-radius:24px 24px 0 0;width:min(520px,100%);padding:18px 18px calc(24px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+    .sheet-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:var(--pink2);border-radius:10px;padding:7px 11px;color:var(--rose)}
+    .sheet h3{margin:0;font-size:17px}
+    .pill{display:inline-block;padding:5px 9px;background:var(--pink2);border-radius:30px;font-size:10px;color:var(--rose);font-weight:800}
+    .small-link{border:0;background:none;color:var(--rose);font-weight:800;font-size:11px;padding:8px 0}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div><div class="brand">jim​​bo <span>calorie ♡</span></div><div class="date" id="todayLabel"></div></div>
+    <div class="avatar">🌷</div>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="hero-top"><span>Kalori hari ini</span><span class="pill" id="goalPill">Sasaran belum ditetapkan</span></div>
+        <div class="calories"><span id="todayTotal">0</span><span style="font-size:15px;letter-spacing:0"> kcal</span></div>
+        <div class="sub">Jumlah daripada makanan & minuman yang direkodkan</div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <div class="hero-foot"><span id="remaining">Rekod pertama kau hari ini ✨</span><span id="goalText"></span></div>
+      </div>
+      <div class="section-head"><h2>Tambah dengan cepat</h2><span class="muted">Pilih kategori</span></div>
+      <div class="quick">
+        <button onclick="openAdd('Breakfast')"><span class="emoji">🍳</span>Sarapan</button>
+        <button onclick="openAdd('Lunch')"><span class="emoji">🍚</span>Tengah hari</button>
+        <button onclick="openAdd('Dinner')"><span class="emoji">🍲</span>Malam</button>
+        <button onclick="openAdd('Snack')"><span class="emoji">🍓</span>Snack</button>
+      </div>
+      <div class="section-head"><h2>Food diary</h2><button class="small-link" onclick="openAdd()">+ Tambah rekod</button></div>
+      <div id="todayEntries"></div>
+      <div class="notice" style="margin-top:14px">♡ Anggaran kalori bergantung pada saiz hidangan, minyak, sos dan cara masakan. Gunakan label makanan atau maklumat restoran jika ada untuk anggaran lebih tepat.</div>
+    </section>
+
+    <section id="history" class="page">
+      <div class="section-head"><h2>Sejarah makanan</h2></div>
+      <div class="card">
+        <label>Pilih tarikh</label><input type="date" id="historyDate">
+        <div class="hint">Semua rekod disusun mengikut tarikh dan waktu makan.</div>
+      </div>
+      <div class="hero" style="margin-bottom:13px"><div class="sub">Jumlah pada tarikh dipilih</div><div class="calories"><span id="historyTotal">0</span><span style="font-size:14px"> kcal</span></div></div>
+      <div id="historyEntries"></div>
+    </section>
+
+    <section id="weekly" class="page">
+      <div class="section-head"><h2>Laporan mingguan</h2><span class="pill">7 hari</span></div>
+      <div class="summary-grid">
+        <div class="stat"><span>Purata kalori / hari</span><strong id="weeklyAvg">0</strong><span>kcal</span></div>
+        <div class="stat"><span>Jumlah rekod</span><strong id="weeklyCount">0</strong><span>makanan / minuman</span></div>
+      </div>
+      <div class="card" style="margin-top:12px"><h2 style="margin-bottom:10px">Kalori setiap hari</h2><div id="weeklyRows"></div></div>
+      <div class="section-head"><h2>Berat badan</h2></div>
+      <div class="card">
+        <div class="form-grid">
+          <div><label>Berat (kg)</label><input id="weightInput" type="number" min="1" max="500" step="0.1" placeholder="Contoh 55"></div>
+          <div><label>Tarikh</label><input id="weightDate" type="date"></div>
+          <div class="full"><button class="btn" onclick="addWeight()">Simpan berat</button></div>
+        </div>
+        <div id="weightRows" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <section id="settings" class="page">
+      <div class="section-head"><h2>Tetapan</h2></div>
+      <div class="card">
+        <h2>Profil & sasaran</h2>
+        <div class="form-grid">
+          <div><label>Berat semasa (kg)</label><input id="profileWeight" type="number" step="0.1" value="55"></div>
+          <div><label>Tinggi (cm)</label><input id="profileHeight" type="number" value="162"></div>
+          <div><label>Umur</label><input id="profileAge" type="number" value="21"></div>
+          <div><label>Sasaran kalori (kcal)</label><input id="calorieGoal" type="number" placeholder="Contoh 1500"></div>
+          <div class="full"><button class="btn" onclick="saveSettings()">Simpan tetapan</button></div>
+        </div>
+        <div class="hint">Sasaran kalori boleh dibiarkan kosong. Aplikasi ini merekod dan menganggarkan kalori, bukan menggantikan nasihat pakar diet.</div>
+      </div>
+      <div class="card">
+        <h2>Data aplikasi</h2>
+        <p class="hint">Rekod disimpan dalam storan browser pada peranti ini. Export backup secara berkala supaya rekod tak hilang jika data browser dipadam.</p>
+        <button class="btn secondary" onclick="exportData()">Export backup JSON</button>
+        <label>Import backup JSON</label><input type="file" id="importFile" accept="application/json" onchange="importData(event)">
+        <button class="small-link" onclick="clearAll()">Padam semua rekod</button>
+      </div>
+      <div class="notice">Data disimpan secara setempat dalam browser iPhone ini. Ia tidak disegerakkan automatik antara peranti.</div>
+    </section>
+  </main>
+</div>
+
+<nav class="tabs"><div class="tabs-inner">
+  <button class="tab active" data-tab="home" onclick="showTab('home',this)"><b>⌂</b>Hari ini</button>
+  <button class="tab" data-tab="history" onclick="showTab('history',this)"><b>▤</b>Sejarah</button>
+  <button class="tab" data-tab="weekly" onclick="showTab('weekly',this)"><b>♡</b>Mingguan</button>
+  <button class="tab" data-tab="settings" onclick="showTab('settings',this)"><b>⚙</b>Tetapan</button>
+</div></nav>
+
+<div class="modal" id="addModal" onclick="if(event.target===this)closeAdd()">
+  <div class="sheet">
+    <div class="sheet-head"><h3>Tambah makanan ♡</h3><button class="close" onclick="closeAdd()">Tutup</button></div>
+    <div class="form-grid">
+      <div class="full"><label>Nama makanan / minuman</label><input id="foodName" list="foodOptions" placeholder="Contoh: bihun goreng"><datalist id="foodOptions"></datalist></div>
+      <div><label>Kategori</label><select id="foodCategory"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option><option>Drink</option></select></div>
+      <div><label>Tarikh</label><input id="foodDate" type="date"></div>
+      <div><label>Masa</label><input id="foodTime" type="time"></div>
+      <div><label>Kuantiti / portion</label><input id="foodQty" placeholder="Contoh: 1 pinggan"></div>
+      <div><label>Anggaran kcal</label><input id="foodKcal" type="number" min="0" step="1" placeholder="Isi anggaran"></div>
+      <div><label>Kaedah kalori</label><select id="kcalMode"><option value="estimate">Anggaran aplikasi</option><option value="manual">Saya isi sendiri</option></select></div>
+      <div class="full"><div class="hint" id="estimateHint">Pilih makanan daripada cadangan untuk mengisi anggaran kalori. Semak dan ubah ikut portion sebenar.</div></div>
+      <div class="full"><button class="btn" onclick="saveEntry()">Simpan rekod</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEY='jimboCalorieData_v1';
+const foods=[
+ ['Bihun goreng','Breakfast',380,'🍜'],['Kuetiau goreng','Breakfast',450,'🍝'],['Nasi lemak telur','Breakfast',480,'🍳'],
+ ['Roti canai','Breakfast',330,'🫓'],['Nasi putih (100g)','Lunch',130,'🍚'],['Nasi putih (150g)','Lunch',195,'🍚'],
+ ['Sup ayam','Dinner',250,'🍲'],['Tomyam ayam','Lunch',220,'🍲'],['Bihun tomyam','Dinner',380,'🍜'],
+ ['Ayam panggang (100g)','Lunch',190,'🍗'],['Ikan bakar (100g)','Lunch',160,'🐟'],['Telur rebus','Snack',75,'🥚'],
+ ['Telur mata','Breakfast',120,'🍳'],['Teh ais','Drink',150,'🧋'],['Teh O ais kurang manis','Drink',70,'🧋'],
+ ['Milo ais','Drink',190,'🥤'],['Air kosong','Drink',0,'💧'],['Epal','Snack',95,'🍎'],
+ ['Pisang','Snack',105,'🍌'],['Betik (100g)','Snack',43,'🍈'],['Yogurt plain (100g)','Snack',75,'🥣'],
+ ['Oat (40g)','Breakfast',150,'🥣'],['Susu rendah lemak (250ml)','Drink',110,'🥛']
+];
+let data=load();
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{entries:[],weights:[],settings:{}}}catch(e){return {entries:[],weights:[],settings:{}}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
+function fmtDate(s){return new Date(s+'T12:00:00').toLocaleDateString('ms-MY',{day:'numeric',month:'short',year:'numeric'})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function totalFor(date){return data.entries.filter(x=>x.date===date).reduce((a,b)=>a+Number(b.kcal||0),0)}
+function iconFor(name){let f=foods.find(x=>x[0].toLowerCase()===name.toLowerCase());return f?f[3]:'🍽️'}
+function render(){
+ const t=today(), total=totalFor(t), goal=Number(data.settings.goal||0);
+ document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'long'});
+ document.getElementById('todayTotal').textContent=Math.round(total);
+ document.getElementById('goalPill').textContent=goal?`Sasaran ${goal} kcal`:'Sasaran belum ditetapkan';
+ document.getElementById('goalText').textContent=goal?`${Math.round(total)} / ${goal} kcal`:'';
+ document.getElementById('remaining').textContent=goal?`${Math.max(0,Math.round(goal-total))} kcal berbaki`:'Terus rekod makanan kau ✨';
+ document.getElementById('progressBar').style.width=goal?Math.min(100,total/goal*100)+'%':'0%';
+ const entries=data.entries.filter(x=>x.date===t).sort((a,b)=>a.time.localeCompare(b.time));
+ document.getElementById('todayEntries').innerHTML=entries.length?entries.map(entryHTML).join(''):'<div class="card empty">Belum ada rekod hari ini.<br>Tekan “Tambah rekod” untuk mula ♡</div>';
+ renderHistory();renderWeekly();renderWeights();
+}
+function entryHTML(x){return `<div class="card"><div class="entry"><div class="food-icon">${iconFor(x.name)}</div><div class="entry-main"><div class="entry-name">${esc(x.name)}</div><div class="entry-meta">${esc(x.time)} · ${esc(x.category)} · ${esc(x.qty||'1 portion')}</div></div><div class="entry-kcal">${Math.round(x.kcal)} kcal</div></div><div class="entry-actions"><button class="tiny" onclick="editEntry('${x.id}')">Edit</button><button class="tiny" onclick="deleteEntry('${x.id}')">Padam</button></div></div>`}
+function showTab(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='history')renderHistory();if(id==='weekly')renderWeekly()}
+function openAdd(cat){document.getElementById('addModal').classList.add('show');document.getElementById('foodName').value='';document.getElementById('foodCategory').value=cat||'Breakfast';document.getElementById('foodDate').value=today();document.getElementById('foodTime').value=new Date().toTimeString().slice(0,5);document.getElementById('foodQty').value='1 portion';document.getElementById('foodKcal').value='';document.getElementById('kcalMode').value='estimate';document.getElementById('foodName').dataset.edit='';document.getElementById('foodName').focus()}
+function closeAdd(){document.getElementById('addModal').classList.remove('show')}
+function suggestFood(){const name=document.getElementById('foodName').value.trim();const f=foods.find(x=>x[0].toLowerCase()===name.toLowerCase());if(f&&document.getElementById('kcalMode').value==='estimate'){document.getElementById('foodKcal').value=f[2];document.getElementById('foodCategory').value=f[1];document.getElementById('estimateHint').textContent='Anggaran asas untuk 1 portion. Ubah ikut kuantiti sebenar.'}}
+document.getElementById('foodName').addEventListener('change',suggestFood);
+document.getElementById('foodName').addEventListener('input',()=>{if(document.getElementById('kcalMode').value==='estimate')suggestFood()});
+document.getElementById('kcalMode').addEventListener('change',()=>{document.getElementById('foodKcal').value='';suggestFood()});
+document.getElementById('foodOptions').innerHTML=foods.map(f=>`<option value="${f[0]}">`).join('');
+function saveEntry(){
+ const name=document.getElementById('foodName').value.trim(),date=document.getElementById('foodDate').value,time=document.getElementById('foodTime').value,kcal=Number(document.getElementById('foodKcal').value);
+ if(!name||!date||!time||!Number.isFinite(kcal)||kcal<0){alert('Isi nama makanan, tarikh, masa dan anggaran kalori yang sah.');return}
+ const id=document.getElementById('foodName').dataset.edit;
+ const item={id:id||String(Date.now()),name,date,time,kcal,category:document.getElementById('foodCategory').value,qty:document.getElementById('foodQty').value.trim()||'1 portion'};
+ if(id){data.entries=data.entries.map(x=>x.id===id?item:x)}else data.entries.push(item);
+ persist();closeAdd();render();
+}
+function editEntry(id){const x=data.entries.find(y=>y.id===id);if(!x)return;openAdd(x.category);document.getElementById('foodName').value=x.name;document.getElementById('foodName').dataset.edit=id;document.getElementById('foodDate').value=x.date;document.getElementById('foodTime').value=x.time;document.getElementById('foodQty').value=x.qty;document.getElementById('foodKcal').value=x.kcal;document.getElementById('kcalMode').value='manual'}
+function deleteEntry(id){if(confirm('Padam rekod ini?')){data.entries=data.entries.filter(x=>x.id!==id);persist();render()}}
+function renderHistory(){const d=document.getElementById('historyDate').value||today();document.getElementById('historyTotal').textContent=Math.round(totalFor(d));const es=data.entries.filter(x=>x.date===d).sort((a,b)=>a.time.localeCompare(b.time));document.getElementById('historyEntries').innerHTML=es.length?es.map(entryHTML).join(''):'<div class="card empty">Tiada rekod untuk tarikh ini.</div>'}
+document.getElementById('historyDate').value=today();document.getElementById('historyDate').addEventListener('change',renderHistory);
+function renderWeekly(){let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);days.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))}
+let vals=days.map(d=>totalFor(d)),sum=vals.reduce((a,b)=>a+b,0),count=data.entries.filter(x=>days.includes(x.date)).length;
+document.getElementById('weeklyAvg').textContent=Math.round(sum/7);document.getElementById('weeklyCount').textContent=count;
+document.getElementById('weeklyRows').innerHTML=days.map((d,i)=>`<div class="dayrow"><span>${fmtDate(d)}</span><strong>${Math.round(vals[i])} kcal</strong></div>`).join('')}
+function addWeight(){const w=Number(document.getElementById('weightInput').value),d=document.getElementById('weightDate').value||today();if(!w||w<1){alert('Masukkan berat yang sah.');return}data.weights.push({weight:w,date:d});persist();document.getElementById('weightInput').value='';renderWeights()}
+function renderWeights(){const el=document.getElementById('weightRows');const ws=[...data.weights].sort((a,b)=>b.date.localeCompare(a.date));el.innerHTML=ws.length?ws.map((x,i)=>`<div class="dayrow"><span>${fmtDate(x.date)}</span><strong>${x.weight} kg <button class="tiny" onclick="deleteWeight(${i})">Padam</button></strong></div>`).join(''):'<div class="empty">Belum ada rekod berat.</div>'}
+function deleteWeight(index){let ws=[...data.weights].sort((a,b)=>b.date.localeCompare(a.date));let target=ws[index];data.weights=data.weights.filter(x=>x!==target);persist();renderWeights()}
+function saveSettings(){data.settings={weight:Number(document.getElementById('profileWeight').value)||55,height:Number(document.getElementById('profileHeight').value)||162,age:Number(document.getElementById('profileAge').value)||21,goal:Number(document.getElementById('calorieGoal').value)||0};persist();render();alert('Tetapan disimpan ♡')}
+function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jimbo-calorie-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!Array.isArray(x.entries)||!Array.isArray(x.weights))throw Error();data=x;persist();render();alert('Backup berjaya diimport ♡')}catch(err){alert('Fail backup tidak sah.')}};r.readAsText(f)}
+function clearAll(){if(confirm('Betul-betul padam semua rekod? Export backup dahulu jika perlu.')){data={entries:[],weights:[],settings:{}};persist();render()}}
+document.getElementById('weightDate').value=today();
+if(data.settings.weight)document.getElementById('profileWeight').value=data.settings.weight;
+if(data.settings.height)document.getElementById('profileHeight').value=data.settings.height;
+if(data.settings.age)document.getElementById('profileAge').value=data.settings.age;
+if(data.settings.goal)document.getElementById('calorieGoal').value=data.settings.goal;
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>

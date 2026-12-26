@@ -1,0 +1,21 @@
+{
+  "name": "Jimbo Calorie",
+  "short_name": "Jimbo Calorie",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff8fb",
+  "theme_color": "#f8dce8",
+  "description": "Penjejak makanan dan kalori harian berwarna pink pastel.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
